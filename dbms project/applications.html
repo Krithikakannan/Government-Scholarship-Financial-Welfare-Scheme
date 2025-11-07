@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications - GSFWS Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- ===== Sidebar Navigation (Use this same block in all pages) ===== -->
+<nav class="sidebar">
+  <h2>GSFWS Portal</h2>
+  <ul>
+    
+
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="citizens.html">Citizens</a></li>
+    <li><a href="applications.html" class="active">Applications</a></li>
+    <li><a href="officers.html">Officers</a></li>
+    <li><a href="schemes.html">Scholarship Schemes</a></li>
+    <li><a href="benefits.html">Benefits</a></li>
+    <li><a href="eligibility.html">Eligibility Check</a></li>
+    <li><a href="approval.html">Scholarship Approval</a></li>
+    <li><a href="audit.html">Audit Log</a></li>
+  </ul>
+</nav>
+
+
+    <main class="content">
+      <header>
+        <h1>Applications</h1>
+      </header>
+
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search by Application ID or Status...">
+      </div>
+
+      <table id="applicationsTable">
+        <thead>
+          <tr>
+            <th>Application ID</th>
+            <th>Scheme ID</th>
+            <th>Citizen ID</th>
+            <th>Officer ID</th>
+            <th>Application Date</th>
+            <th>Status</th>
+            <th>Submitted Documents</th>
+          </tr>
+        </thead>
+        <tbody id="applicationsTableBody"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="js/applications.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

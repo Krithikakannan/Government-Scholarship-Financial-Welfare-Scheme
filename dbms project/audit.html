@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Log - GSFWS Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- ===== Sidebar Navigation (Use this same block in all pages) ===== -->
+<nav class="sidebar">
+  <h2>GSFWS Portal</h2>
+  <ul>
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="citizens.html">Citizens</a></li>
+    <li><a href="applications.html">Applications</a></li>
+    <li><a href="officers.html">Officers</a></li>
+    <li><a href="schemes.html">Scholarship Schemes</a></li>
+    <li><a href="benefits.html">Benefits</a></li>
+    <li><a href="eligibility.html">Eligibility Check</a></li>
+    <li><a href="approval.html">Scholarship Approval</a></li>
+    <li><a href="audit.html" class="active">Audit Log</a></li>
+  </ul>
+</nav>
+
+
+    <main class="content">
+      <header>
+        <h1>Audit Log</h1>
+      </header>
+
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search by action, table, or officer ID...">
+      </div>
+
+      <table id="auditTable">
+        <thead>
+          <tr>
+            <th>Log ID</th>
+            <th>Action</th>
+            <th>Table Name</th>
+            <th>Action Date</th>
+            <th>Performed Officer ID</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody id="auditTableBody"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="js/audit.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

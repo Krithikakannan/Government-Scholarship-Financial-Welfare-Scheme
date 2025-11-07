@@ -1,0 +1,404 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f2f4f8;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  background-color: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+}
+
+.sidebar ul li a:hover, .active {
+  background-color: #2563eb;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+header h1 {
+  margin-top: 0;
+}
+
+#overview {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display:flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.search-container {
+  margin-bottom: 20px;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #2563eb;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f1f5f9;
+}
+
+.status-approved {
+  color: green;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: orange;
+  font-weight: bold;
+}
+
+.status-rejected {
+  color: red;
+  font-weight: bold;
+}
+
+/* Modal styling */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%;
+  overflow: auto; 
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 60%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+}
+
+.close:hover {
+  color: red;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.scheme-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.scheme-card:hover {
+  transform: scale(1.02);
+}
+
+.scheme-card h3 {
+  color: #2563eb;
+  margin-top: 0;
+}
+
+.scheme-card p {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+.officer-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.officer-card:hover {
+  transform: scale(1.02);
+}
+
+.officer-card h3 {
+  color: #1e3a8a;
+  margin-bottom: 5px;
+}
+
+.officer-card p {
+  margin: 5px 0;
+}
+
+.status-paid {
+  color: green;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: orange;
+  font-weight: bold;
+}
+
+.status-na {
+  color: red;
+  font-weight: bold;
+}
+
+.action-insert {
+  color: green;
+  font-weight: bold;
+}
+
+.action-update {
+  color: orange;
+  font-weight: bold;
+}
+
+.action-delete {
+  color: red;
+  font-weight: bold;
+}
+
+/* ===================== */
+/* Eligibility & Approval Page Styles */
+/* ===================== */
+
+/* Table formatting (shared with other pages) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #2563eb;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* Eligibility status colors */
+.status-eligible {
+  color: green;
+  font-weight: bold;
+}
+
+.status-not-eligible {
+  color: red;
+  font-weight: bold;
+}
+
+/* Search box styling */
+.search-container {
+  margin-bottom: 20px;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+/* Page header styling */
+header h1 {
+  margin-top: 0;
+  color: #1e3a8a;
+  font-size: 24px;
+}
+
+/* Highlight table rows with a subtle animation on hover */
+tr {
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Extra spacing around main content */
+main.content {
+  padding: 20px 30px;
+}
+
+/* Approval Page Enhancements */
+#approvalTable td:nth-child(1),
+#approvalTable td:nth-child(2),
+#approvalTable td:nth-child(3),
+#approvalTable td:nth-child(4) {
+  font-weight: 500;
+}
+
+#approvalTable th {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#approvalTable td {
+  color: #333;
+}
+
+/* Subtle card-like container (optional, for smaller screens) */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  th {
+    display: none;
+  }
+
+  td {
+    position: relative;
+    padding-left: 50%;
+    border: none;
+    border-bottom: 1px solid #eee;
+  }
+
+  td::before {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #2563eb;
+  }
+
+  /* Label mapping for mobile */
+  #eligibilityTable td:nth-child(1)::before { content: "Eligibility ID"; }
+  #eligibilityTable td:nth-child(2)::before { content: "Citizen ID"; }
+  #eligibilityTable td:nth-child(3)::before { content: "Scheme ID"; }
+  #eligibilityTable td:nth-child(4)::before { content: "Status"; }
+  #eligibilityTable td:nth-child(5)::before { content: "Checked Date"; }
+
+  #approvalTable td:nth-child(1)::before { content: "Approval ID"; }
+  #approvalTable td:nth-child(2)::before { content: "Officer ID"; }
+  #approvalTable td:nth-child(3)::before { content: "Application ID"; }
+  #approvalTable td:nth-child(4)::before { content: "Eligibility ID"; }
+}
+
+.sidebar a.active {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+
+/* ===== Fix: Sidebar + Main Layout ===== */
+.container {
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 200px;
+  background-color: #0f172a;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+}
+
+.content {
+  margin-left: 220px; /* same as sidebar width */
+  flex: 1;
+  background-color: #f2f4f8;
+  padding: 30px 40px;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+

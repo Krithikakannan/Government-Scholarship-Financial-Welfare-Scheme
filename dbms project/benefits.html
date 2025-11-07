@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benefits - GSFWS Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- ===== Sidebar Navigation (Use this same block in all pages) ===== -->
+<nav class="sidebar">
+  <h2>GSFWS Portal</h2>
+  <ul>
+      
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="citizens.html">Citizens</a></li>
+    <li><a href="applications.html">Applications</a></li>
+    <li><a href="officers.html">Officers</a></li>
+    <li><a href="schemes.html">Scholarship Schemes</a></li>
+    <li><a href="Benefits.html" class="active">Benefits</a></li>
+    <li><a href="eligibility.html">Eligibility Check</a></li>
+    <li><a href="approval.html">Scholarship Approval</a></li>
+    <li><a href="audit.html">Audit Log</a></li>
+  </ul>
+</nav>
+
+
+    <main class="content">
+      <header>
+        <h1>Benefits</h1>
+      </header>
+
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search by Application ID or Status...">
+      </div>
+
+      <table id="benefitsTable">
+        <thead>
+          <tr>
+            <th>Benefit ID</th>
+            <th>Application ID</th>
+            <th>Benefit Amount (₹)</th>
+            <th>Benefit Status</th>
+            <th>Payment Status</th>
+            <th>Installment No</th>
+          </tr>
+        </thead>
+        <tbody id="benefitsTableBody"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="js/benefits.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

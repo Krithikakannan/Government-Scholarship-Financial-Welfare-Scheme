@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - GSFWS Portal</title>
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Create Your Account</h2>
+    <form id="signupForm">
+      <input type="text" id="signupName" placeholder="Full Name" required />
+      <input type="email" id="signupEmail" placeholder="Email" required />
+      <input type="password" id="signupPassword" placeholder="Password" required />
+
+      <label for="signupRole">Select Role</label>
+      <select id="signupRole" required>
+        <option value="">-- Select Role --</option>
+        <option value="citizen">Citizen / Student</option>
+        <option value="officer">Officer / Department User</option>
+        <option value="admin">System Admin</option>
+      </select>
+
+      <button type="submit">Sign Up</button>
+      <p class="switch">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

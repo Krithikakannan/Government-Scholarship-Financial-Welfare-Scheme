@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSFWS Portal - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/logo.png" type="image/png"> <!-- optional logo -->
+</head>
+<body>
+  <div class="container">
+    
+    <!-- ===== Sidebar Navigation (Use this same block in all pages) ===== -->
+    <nav class="sidebar">
+      <h2>GSFWS Portal</h2>
+      <ul>
+        <li><a href="index.html" class="active">Dashboard</a></li>
+        <li><a href="citizens.html">Citizens</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="officers.html">Officers</a></li>
+        <li><a href="schemes.html">Scholarship Schemes</a></li>
+        <li><a href="benefits.html">Benefits</a></li>
+        <li><a href="eligibility.html">Eligibility Check</a></li>
+        <li><a href="approval.html">Scholarship Approval</a></li>
+        <li><a href="audit.html">Audit Log</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== Main Content ===== -->
+    <main class="content">
+      <header>
+  <h1>Dashboard</h1>
+  <p class="subtitle">Welcome to Government Scholarship & Financial Welfare System</p>
+</header>
+
+      <!-- ===== Overview Cards ===== -->
+      <section id="overview">
+        <div class="card">
+          <h3>Total Citizens</h3>
+          <p id="citizenCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Applications</h3>
+          <p id="applicationCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Approved Benefits</h3>
+          <p id="benefitCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Eligible Citizens</h3>
+          <p id="eligibleCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Officers</h3>
+          <p id="officerCount">0</p>
+        </div>
+      </section>
+
+      <!-- ===== Chart Section (optional enhancement) ===== -->
+      <section id="charts">
+        <canvas id="statusChart" width="500" height="200"></canvas>
+      </section>
+
+      <!-- ===== Footer ===== -->
+      <footer style="margin-top:40px;text-align:center;color:#555;">
+        <p>© 2025 Government Scholarship & Financial Welfare System (GSFWS)</p>
+      </footer>
+    </main>
+  </div>
+
+ 
+  <!-- Optional Chart.js for visual analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   <!-- Dashboard Script -->
+  <script src="js/main.js"></script>
+  <script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const ctx = document.getElementById('statusChart');
+  if (!ctx) return;
+
+  try {
+    // Fetch applications data from backend
+    const response = await fetch('http://localhost:5000/applications');
+    const applications = await response.json();
+
+    // Count statuses dynamically
+    const approved = applications.filter(a => a.application_status === 'Approved').length;
+    const pending = applications.filter(a => a.application_status === 'Pending').length;
+    const rejected = applications.filter(a => a.application_status === 'Rejected').length;
+
+    // Build Chart.js doughnut chart
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Approved', 'Pending', 'Rejected'],
+        datasets: [{
+          label: 'Application Status',
+          data: [approved, pending, rejected],
+          backgroundColor: ['#16a34a', '#facc15', '#ef4444']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+  } catch (error) {
+    console.error("Error fetching applications for chart:", error);
+  }
+});
+</script>
+
+</body>
+</html>
